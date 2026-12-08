@@ -1,0 +1,75 @@
+{
+ "chapters": [
+  {
+   "event": "Chair and microwave",
+   "stage": "Chunk 1",
+   "t0": 0.0,
+   "t1": 5.125
+  },
+  {
+   "event": "Chair and microwave",
+   "stage": "Twin update",
+   "t0": 5.125,
+   "t1": 10.125
+  },
+  {
+   "event": "Chair and microwave",
+   "stage": "Chunk 2",
+   "t0": 10.125,
+   "t1": 14.625
+  },
+  {
+   "event": "Tube and jug",
+   "stage": "Chunk 1",
+   "t0": 14.625,
+   "t1": 20.25
+  },
+  {
+   "event": "Tube and jug",
+   "stage": "Twin update",
+   "t0": 20.25,
+   "t1": 24.125
+  },
+  {
+   "event": "Tube and jug",
+   "stage": "Chunk 2",
+   "t0": 24.125,
+   "t1": 29.125
+  }
+ ],
+ "seconds": 29.125,
+ "source": {
+  "chair": {
+   "intro_s": [
+    0,
+    3.0625
+   ],
+   "views_c1_s": [
+    3.0625,
+    5.125
+   ],
+   "update_s": [
+    5.125,
+    10.125
+   ],
+   "seconds": 15.125,
+   "chunk2_box_draws": 152
+  },
+  "jug": {
+   "intro_s": [
+    0,
+    3.0625
+   ],
+   "views_c1_s": [
+    3.0625,
+    5.625
+   ],
+   "update_s": [
+    5.625,
+    9.5
+   ],
+   "seconds": 14.5,
+   "chunk2_box_draws": 148
+  }
+ }
+}
