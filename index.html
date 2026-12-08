@@ -266,10 +266,11 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
     <figcaption class="cap">Drag to compare. The box marks the jug's pose in the updated twin.</figcaption></figure>
   </div>
   <div class="head second">
-    <h3 class="crsh"><span class="kick">More results · TRUMANS</span>A change B did not see</h3>
-    <p class="lead"><span class="who a">A</span> opens the fridge while <span class="who b">B</span> looks elsewhere. The open door is read from <span class="who a">A</span>'s generated video into the twin. When <span class="who b">B</span> looks later, our video shows the door open; without the update, it stays closed.</p></div>
+    <h3 class="crsh"><span class="kick">More results</span><span id="moreh">A change B did not see</span></h3>
+    <p class="lead" id="morelead"><span class="who a">A</span> opens the fridge while <span class="who b">B</span> looks elsewhere. The open door is read from <span class="who a">A</span>'s generated video into the twin. When <span class="who b">B</span> looks later, our video shows the door open; without the update, it stays closed.</p></div>
   <div class="media">
-    <p class="legend"><span class="key knew"></span>where the door is now<span class="key kold"></span>where it was</p>
+    <div class="seg" id="moreseg"><button class="ev" type="button" data-c="0" aria-pressed="true">TRUMANS</button><button class="ev" type="button" data-c="1" aria-pressed="false">ADT (real)</button></div>
+    <p class="legend"><span class="key knew"></span><span>where the <span id="moreobj">door</span> is now</span><span class="key kold"></span>where it was</p>
     <div class="screen"><div class="stagebar s2" id="morebar"><button type="button" data-i="0" aria-pressed="true">Chunk 1 · A opens</button><span class="arr" aria-hidden="true">→</span><button type="button" data-i="1" aria-pressed="false">Chunk 2 · B looks</button><div class="prog"></div></div>
     <video id="morevid" class="rv" data-dk="media/res_fridge_wide.mp4" data-ph="media/res_fridge_phone.mp4" data-dkp="media/res_fridge_wide_poster.jpg" data-php="media/res_fridge_phone_poster.jpg" autoplay muted loop playsinline preload="metadata" poster="media/res_fridge_wide_poster.jpg" aria-label="Chunk 1: A opens the fridge while B looks elsewhere, beside the twin. Chunk 2: B looks at the fridge; without the update the door is closed, with it the door is open."></video></div>
   </div>
@@ -366,7 +367,17 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
   const key = () => { const now = t.currentTime; it.classList.toggle('on', INTRO.some(([a, b]) => now >= a && now < b)); gk.classList.toggle('on', GEN.some(([a, b]) => now >= a && now < b)); requestAnimationFrame(key); }; requestAnimationFrame(key);
   chapterBar(t, document.getElementById('stagebar'), evs, [{e: 0, s: -1, t0: 0, t1: 3.06}, ...span(0, [3.06, 5.125, 10.125, 14.625]), {e: 1, s: -1, t0: 14.625, t1: 17.69}, ...span(1, [17.69, 20.25, 24.125, 29.125])]);
   chapterBar(document.getElementById('pose'), document.getElementById('posebar'), document.getElementById('poseevs'), [...span(0, [0, 3.75, 6.9, 8.0]), ...span(1, [8.0, 11.0, 13.9, 15.0])]);
-  chapterBar(document.getElementById('morevid'), document.getElementById('morebar'), null, span(0, [0, 5.4375, 10.5]));
+  const morevid = document.getElementById('morevid'), morebar = document.getElementById('morebar'), moreseg = document.getElementById('moreseg'), MCH = span(0, [0, 5.4375, 10.5]);
+  chapterBar(morevid, morebar, null, MCH);
+  const MORE = [{h: 'A change B did not see', lead: document.getElementById('morelead').innerHTML, obj: 'door', st: ['Chunk 1 · A opens', 'Chunk 2 · B looks'], ts: [0, 5.4375, 10.5], v: 'fridge', al: morevid.getAttribute('aria-label')},
+    {h: 'A change B watches', lead: '<span class="who a">A</span> carries a plate about a meter while <span class="who b">B</span> holds another. <span class="who b">B</span>\'s generated view shows <span class="who a">A</span>\'s plate too, and the plate\'s new place, read from the generated videos, updates the twin.', obj: 'plate', st: ['Chunk 1 · A carries', 'Twin update'], ts: [0, 5.0625, 6.4375], v: 'adt',
+     al: 'A real ADT recording: A carries a plate while B holds another; generated views of both beside the twin, which is updated from the generated videos at the end of the chunk.'}];
+  moreseg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = MORE[+b.dataset.c];
+    moreseg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    document.getElementById('moreh').textContent = c.h; document.getElementById('morelead').innerHTML = c.lead; document.getElementById('moreobj').textContent = c.obj;
+    morebar.querySelectorAll('button').forEach((x, i) => { x.textContent = c.st[i]; }); MCH.splice(0, MCH.length, ...span(0, c.ts));
+    Object.assign(morevid.dataset, {dk: 'media/res_' + c.v + '_wide.mp4', ph: 'media/res_' + c.v + '_phone.mp4', dkp: 'media/res_' + c.v + '_wide_poster.jpg', php: 'media/res_' + c.v + '_phone_poster.jpg'});
+    morevid.setAttribute('aria-label', c.al); pick(); });
   chapterBar(document.getElementById('datavid'), document.getElementById('databar'), null, span(0, [0, 6.7, 9.9, 13.1, 17.0]));
 
   const geo = document.getElementById('geo'), geoseg = document.getElementById('geoseg');
