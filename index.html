@@ -94,7 +94,6 @@ video,img{display:block;width:100%;height:auto;border-radius:10px}
 .step3{margin-top:clamp(48px,6vw,84px)}
 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px Inter,sans-serif;margin-right:12px;vertical-align:3px}
 .step3 h3{font-size:clamp(20px,2.2vw,24px);margin:0}
-.wide{width:min(1360px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
 .colheads{display:grid;gap:6px;margin-bottom:8px}
 .colheads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .colheads.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -151,7 +150,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
  .dk-only{display:none !important}
  .ph-only{display:block}.seg.ph-only{display:flex}.colheads.ph-only{display:grid}.rowtag.ph-only,.maptag.ph-only{display:block}.ph-only-inline{display:inline}
  .colheads.c2,.colheads.c4{padding-inline:0}
- .wide{width:auto;left:0;transform:none}
  .stagebar.s4 button{padding:4px 6px;font-size:11px;white-space:normal;line-height:1.15}
  .stagebar.s4 .arr{font-size:11px}
 
@@ -223,7 +221,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
   <div class="step3">
     <div class="head"><h3><span class="num">2</span>Read the video into geometry</h3>
       <p class="lead">A Geometry Interpreter turns every generated frame into three maps for the objects the people interact with: which object a pixel belongs to, where on that object's surface it lies, and how far away it is.</p></div>
-    <div class="media wide">
+    <div class="media">
       <div class="colheads c4 maps dk-only"><span><b>Generated video</b>what the model drew</span><span><b>Object ID</b>which object</span><span><b>NOCS</b>where on its surface</span><span><b>Depth</b>how far away</span></div>
       <div class="seg ph-only" id="geoseg"><button class="ev" type="button" data-src="media/geo_A.mp4" data-poster="media/geo_A_poster.jpg" aria-pressed="true">Person <b class="who a">A</b></button><button class="ev" type="button" data-src="media/geo_B.mp4" data-poster="media/geo_B_poster.jpg" aria-pressed="false">Person <b class="who b">B</b></button></div>
       <div class="tagged"><video class="bleed rv" id="geo" data-dk="media/geo_matrix.mp4" data-ph="media/geo_A.mp4" data-dkp="media/geo_matrix_poster.jpg" data-php="media/geo_A_poster.jpg" autoplay muted loop playsinline preload="metadata" poster="media/geo_matrix_poster.jpg" aria-label="Generated video with its object ID, NOCS and depth maps for A and B"></video>
