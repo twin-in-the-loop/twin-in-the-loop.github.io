@@ -69,7 +69,8 @@ sup{font-size:.62em;font-weight:600;margin-left:1px}
 .evs{display:flex;flex-wrap:wrap;gap:6px}
 .ev{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--sub);font:500 14px Inter,sans-serif;cursor:pointer}
 .ev[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.tldr{font-size:clamp(17px,1.8vw,21px);line-height:1.45;font-weight:500;max-width:64ch;margin:22px auto 0;text-wrap:balance}
+.tldr{font-size:clamp(17px,1.8vw,21px);line-height:1.45;font-weight:500;max-width:none;margin:22px auto 0;text-wrap:balance}
+.tldr .ln{display:inline-block}
 .band{padding-block:clamp(56px,8vw,112px)}
 .band.alt{background:var(--alt)}
 .hero+.band{margin-top:clamp(40px,6vw,72px)}
@@ -186,7 +187,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
     <a class="btn pri" href="#" title="Link added when the paper is posted"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>arXiv</a>
     <span class="btn off"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code (Coming Soon)</span>
   </div>
-  <p class="tldr"><b>TL;DR:</b> A video world model with a shared digital twin: changes persist, and everyone sees them.</p>
+  <p class="tldr"><span class="ln"><b>TL;DR:</b> A video world model with a shared digital&nbsp;twin:</span> <span class="ln">changes persist, and everyone sees them.</span></p>
   <div class="theater">
     <div class="screen"><div class="stagebar" id="stagebar"><button type="button" data-i="0" aria-pressed="false">Chunk 1</button><span class="arr" aria-hidden="true">→</span><button type="button" data-i="1" aria-pressed="false">Twin update</button><span class="arr" aria-hidden="true">→</span><button type="button" data-i="2" aria-pressed="false">Chunk 2</button><div class="prog" id="prog"></div></div><div class="vbox"><div class="genkey" id="genkey" aria-hidden="true"><span style="left:5%">Generated</span><span style="left:55.05%">Generated</span></div><div class="introkey on" id="introtags" aria-hidden="true"><p><b>Digital twin</b> of a real kitchen</p><p><i class="dot da"></i><i class="dot db"></i><b>Human interaction</b>, captured in it</p></div><video id="teaser" autoplay muted loop playsinline preload="auto" poster="media/teaser_poster.jpg" aria-label="Two people act in a captured kitchen; the shared twin is updated between chunks"></video></div></div>
     <div class="chapters">
