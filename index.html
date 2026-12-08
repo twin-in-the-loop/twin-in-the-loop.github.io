@@ -106,6 +106,9 @@ video,img{display:block;width:100%;height:auto;border-radius:10px}
 .rowtag .who.a{color:#9cc3ec}.rowtag .who.b{color:#efc58a}
 .maptag{font:500 11.5px "JetBrains Mono",monospace}
 .seg{display:flex;gap:6px;margin-bottom:12px}
+.kick{display:block;font:600 12.5px/1.4 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:4px}
+h3.crsh{font-size:clamp(21px,2.2vw,25px)}
+.stagebar.cases{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stagebar.s4{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
 .ph-only{display:none}.ph-only-inline{display:none}
 .pipe{margin-top:clamp(48px,6vw,84px)}
@@ -150,6 +153,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
  .wide{width:auto;left:0;transform:none}
  .stagebar.s4 button{padding:4px 6px;font-size:11px;white-space:normal;line-height:1.15}
  .stagebar.s4 .arr{font-size:11px}
+ .stagebar.cases button{padding:4px 6px;font-size:11.5px;white-space:normal;line-height:1.15}
 
  .theater{width:auto;margin-inline:calc(-1 * var(--g))}
  .screen{border-radius:0;border-inline:0;box-shadow:none}
@@ -261,9 +265,16 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
     </div>
     <figcaption class="cap">Drag to compare. The box marks the jug's pose in the updated twin.</figcaption></figure>
   </div>
+  <div class="head second"><h3>More results</h3>
+    <p class="lead">Both views of one chunk, generated together: three interactions from held-out TRUMANS pairs and three from real ADT recordings.</p></div>
+  <div class="media">
+    <div class="seg" id="moreseg"><button class="ev" type="button" data-src="media/more_trumans.mp4" data-poster="media/more_trumans_poster.jpg" data-labels="A sets down a vase|B moves a chair|B carries a cup" aria-pressed="true">TRUMANS</button><button class="ev" type="button" data-src="media/more_adt.mp4" data-poster="media/more_adt_poster.jpg" data-labels="B carries a canister|B carries a mango|B takes a dish" aria-pressed="false">ADT (real)</button></div>
+    <div class="screen"><div class="stagebar cases" id="morebar"><button type="button" data-i="0" aria-pressed="true">A sets down a vase</button><button type="button" data-i="1" aria-pressed="false">B moves a chair</button><button type="button" data-i="2" aria-pressed="false">B carries a cup</button><div class="prog"></div></div>
+    <video id="morevid" autoplay muted loop playsinline preload="metadata" poster="media/more_trumans_poster.jpg" src="media/more_trumans.mp4" aria-label="Generated views of both people for three interactions"></video></div>
+  </div>
   <div class="head second">
-    <h3>How we score it</h3>
-    <p class="lead">For each change we render two references from the same camera: the scene as it is now, and the same scene with only the moved object put back. Inside the object's new and old regions, the generated frame is compared with both. A view is <em>correct</em> if it shows the object only at its new place, <em>stale</em> if only at its old place, <em>omitted</em> if at neither and <em>duplicated</em> if at both. The change reflection score (CRS) reports the share of each.</p>
+    <h3 class="crsh"><span class="kick">How we score it</span>Change Reflection Score (CRS)</h3>
+    <p class="lead">For each change we render two references from the same camera: the scene as it is now, and the same scene with only the moved object put back. Inside the object's new and old regions, the generated frame is compared with both. A view is <em>correct</em> if it shows the object only at its new place, <em>stale</em> if only at its old place, <em>omitted</em> if at neither and <em>duplicated</em> if at both. The <b>Change Reflection Score (CRS)</b> reports the share of each.</p>
   </div>
   <div class="media">
     <p class="legend"><span class="key knew"></span>where the object is now<span class="key kold"></span>where it was<span class="ill">Illustrations of the four labels</span></p>
@@ -354,6 +365,9 @@ footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--sub);font
   const key = () => { const now = t.currentTime; it.classList.toggle('on', INTRO.some(([a, b]) => now >= a && now < b)); gk.classList.toggle('on', GEN.some(([a, b]) => now >= a && now < b)); requestAnimationFrame(key); }; requestAnimationFrame(key);
   chapterBar(t, document.getElementById('stagebar'), evs, [{e: 0, s: -1, t0: 0, t1: 3.06}, ...span(0, [3.06, 5.125, 10.125, 14.625]), {e: 1, s: -1, t0: 14.625, t1: 17.69}, ...span(1, [17.69, 20.25, 24.125, 29.125])]);
   chapterBar(document.getElementById('pose'), document.getElementById('posebar'), document.getElementById('poseevs'), [...span(0, [0, 3.75, 6.9, 8.0]), ...span(1, [8.0, 11.0, 13.9, 15.0])]);
+  const morevid = document.getElementById('morevid'), morebar = document.getElementById('morebar'), moreseg = document.getElementById('moreseg');
+  chapterBar(morevid, morebar, null, span(0, [0, 5.0625, 10.125, 15.1875]));
+  moreseg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; moreseg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); const L = b.dataset.labels.split('|'); morebar.querySelectorAll('button').forEach((x, i) => { x.textContent = L[i]; }); morevid.src = b.dataset.src; morevid.poster = b.dataset.poster; morevid.play().catch(() => {}); });
   chapterBar(document.getElementById('datavid'), document.getElementById('databar'), null, span(0, [0, 6.7, 9.9, 13.1, 17.0]));
 
   const geo = document.getElementById('geo'), geoseg = document.getElementById('geoseg');
